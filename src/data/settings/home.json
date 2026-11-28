@@ -1,6 +1,6 @@
 {
-  "introLead": "这是一个开源写作主题与示例内容库:包含 随笔/essay、小记/memo、归档/archive 与 絮语/bits，使用与配置请见 README 。",
-  "introMore": "更多文章请访问",
+  "introLead": "Whono is an open-source theme for writing. Explore the sample essays, memos, archive, and bits, or see the README to set up your own site.",
+  "introMore": "For more writing, browse",
   "introMoreLinks": [
     "archive",
     "tag"

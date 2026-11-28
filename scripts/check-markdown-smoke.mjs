@@ -73,11 +73,11 @@ const checkGroups = [
     checks: [
       {
         id: 'highlight.mark',
-        test: (html) => html.includes('<mark>高亮</mark>')
+        test: (html) => html.includes('<mark>highlighted</mark>')
       },
       {
         id: 'colon-text.kept',
-        test: (html) => html.includes('会议 10:30 开始')
+        test: (html) => html.includes('The meeting starts at 10:30')
       },
       {
         id: 'spoiler.inline',
@@ -89,7 +89,7 @@ const checkGroups = [
       },
       {
         id: 'details.summary',
-        test: (html) => html.includes('<details><summary>折叠标题</summary>')
+        test: (html) => html.includes('<details><summary>Expandable section</summary>')
       }
     ]
   },

@@ -305,7 +305,7 @@ describe('admin content bits write contract', () => {
       expect.arrayContaining([
         expect.objectContaining({
           path: 'images[0].src',
-          message: expect.stringContaining('https://')
+          message: expect.stringContaining('HTTPS URL')
         })
       ])
     );

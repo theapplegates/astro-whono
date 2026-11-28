@@ -34,32 +34,32 @@ export type MarkdownShortcutExample = {
 };
 
 export const MARKDOWN_SYNTAX_EXAMPLES: readonly MarkdownSyntaxExample[] = [
-  { label: '小节标题', marker: 'H2', syntax: '## 标题' },
-  { label: '三级标题', marker: 'H3', syntax: '### 标题' },
-  { label: '粗体', icon: 'bold', syntax: '**粗体文本**' },
-  { label: '斜体', icon: 'italic', syntax: '*斜体文本*' },
-  { label: '删除线', icon: 'strikethrough', syntax: '~~文本~~' },
-  { label: '高亮', icon: 'highlighter', syntax: '==文本==' },
-  { label: '模糊', icon: 'eye-off', syntax: ':spoiler[文本]' },
-  { label: '链接', icon: 'link', syntax: '[链接描述](url)' },
-  { label: '图片', icon: 'image', syntax: '![alt](url "图片描述")' },
-  { label: '引用', icon: 'quote', syntax: '> 引用文本' },
-  { label: '提示块', icon: 'message-square-text', syntax: ':::note[标题]' },
-  { label: '折叠内容', icon: 'list-collapse', syntax: ':::details[标题]' },
-  { label: '行内公式', icon: 'sigma', syntax: '$$x$$' },
-  { label: '块级公式', icon: 'square-sigma', syntax: '$$\nx\n$$' },
-  { label: '表情', icon: 'smile', syntax: '🙂' },
-  { label: '代码', icon: 'code', syntax: '`代码`' },
-  { label: '代码块', icon: 'code-block', syntax: '```语言' },
-  { label: '无序列表', icon: 'list', syntax: '- 项目' },
-  { label: '有序列表', icon: 'ordered-list', syntax: '1. 项目' },
-  { label: '任务列表', icon: 'task-list', syntax: '- [ ] 待办事项' },
-  { label: '表格', icon: 'table', syntax: '| 标题 | 标题 |' },
-  { label: '分割线', icon: 'minus', syntax: '---' }
+  { label: 'Section heading', marker: 'H2', syntax: '## Heading' },
+  { label: 'Level 3 heading', marker: 'H3', syntax: '### Heading' },
+  { label: 'Bold', icon: 'bold', syntax: '**Bold text**' },
+  { label: 'Italic', icon: 'italic', syntax: '*Italic text*' },
+  { label: 'Strikethrough', icon: 'strikethrough', syntax: '~~text~~' },
+  { label: 'Highlight', icon: 'highlighter', syntax: '==text==' },
+  { label: 'Spoiler', icon: 'eye-off', syntax: ':spoiler[text]' },
+  { label: 'Link', icon: 'link', syntax: '[Link text](url)' },
+  { label: 'Image', icon: 'image', syntax: '![alt](url "Image description")' },
+  { label: 'Quote', icon: 'quote', syntax: '> Quoted text' },
+  { label: 'Callout', icon: 'message-square-text', syntax: ':::note[Heading]' },
+  { label: 'Collapsible section', icon: 'list-collapse', syntax: ':::details[Heading]' },
+  { label: 'Inline math', icon: 'sigma', syntax: '$$x$$' },
+  { label: 'Display math', icon: 'square-sigma', syntax: '$$\nx\n$$' },
+  { label: 'Smileys and emotion', icon: 'smile', syntax: '🙂' },
+  { label: 'Code', icon: 'code', syntax: '`code`' },
+  { label: 'Code blocks', icon: 'code-block', syntax: '```language' },
+  { label: 'Bulleted list', icon: 'list', syntax: '- Item' },
+  { label: 'Numbered list', icon: 'ordered-list', syntax: '1. Item' },
+  { label: 'Task list', icon: 'task-list', syntax: '- [ ] To-do' },
+  { label: 'Table', icon: 'table', syntax: '| Heading | Heading |' },
+  { label: 'Horizontal rule', icon: 'minus', syntax: '---' }
 ] as const;
 
 export const MARKDOWN_SHORTCUT_EXAMPLES: readonly MarkdownShortcutExample[] = [
-  { label: '粗体', icon: 'bold', shortcut: 'Ctrl + B' },
-  { label: '斜体', icon: 'italic', shortcut: 'Ctrl + I' },
-  { label: '链接', icon: 'link', shortcut: 'Ctrl + K' }
+  { label: 'Bold', icon: 'bold', shortcut: 'Ctrl + B' },
+  { label: 'Italic', icon: 'italic', shortcut: 'Ctrl + I' },
+  { label: 'Link', icon: 'link', shortcut: 'Ctrl + K' }
 ] as const;

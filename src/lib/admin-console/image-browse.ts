@@ -94,7 +94,7 @@ export const buildAdminImageBrowseSubgroupOptions = <
       return Number.parseInt(right.value, 10) - Number.parseInt(left.value, 10);
     }
 
-    return left.label.localeCompare(right.label, 'zh-CN');
+    return left.label.localeCompare(right.label, 'en-US');
   });
 };
 

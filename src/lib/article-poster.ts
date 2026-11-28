@@ -7,7 +7,7 @@ const MIN_QR_CELL_SIZE = 3;
 // 旧版 Firefox 没有 Intl.Segmenter，退回逐字断行。
 const splitPosterText = (text: string): string[] =>
   typeof Intl.Segmenter === 'function'
-    ? Array.from(new Intl.Segmenter('zh', { granularity: 'word' }).segment(text), ({ segment }) => segment)
+    ? Array.from(new Intl.Segmenter('en', { granularity: 'word' }).segment(text), ({ segment }) => segment)
     : Array.from(text);
 
 const addEllipsis = (line: string, measure: MeasureText, maxWidth: number): string => {

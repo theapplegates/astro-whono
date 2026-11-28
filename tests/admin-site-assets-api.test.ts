@@ -136,7 +136,7 @@ describe('admin site assets api', () => {
   it('rejects non-square, undersized and oversized icons', async () => {
     const nonSquare = await postUpload(createFaviconFormData('png', createPngBuffer(64, 32)));
     expect(nonSquare.status).toBe(400);
-    expect(nonSquare.payload.errors?.[0]).toContain('正方形');
+    expect(nonSquare.payload.errors?.[0]).toContain('square');
 
     // ~2%（至少 2px）容差内的导出误差可接受
     const nearlySquare = await postUpload(createFaviconFormData('png', createPngBuffer(64, 63)));
@@ -145,15 +145,15 @@ describe('admin site assets api', () => {
 
     const beyondTolerance = await postUpload(createFaviconFormData('png', createPngBuffer(64, 60)));
     expect(beyondTolerance.status).toBe(400);
-    expect(beyondTolerance.payload.errors?.[0]).toContain('正方形');
+    expect(beyondTolerance.payload.errors?.[0]).toContain('square');
 
     const tooSmall = await postUpload(createFaviconFormData('png', createPngBuffer(8, 8)));
     expect(tooSmall.status).toBe(400);
-    expect(tooSmall.payload.errors?.[0]).toContain('16-512px');
+    expect(tooSmall.payload.errors?.[0]).toContain('16–512px');
 
     const tooLarge = await postUpload(createFaviconFormData('png', createPngBuffer(1024, 1024)));
     expect(tooLarge.status).toBe(400);
-    expect(tooLarge.payload.errors?.[0]).toContain('16-512px');
+    expect(tooLarge.payload.errors?.[0]).toContain('16–512px');
   });
 
   it('rejects files that are not valid png payloads', async () => {
@@ -167,7 +167,7 @@ describe('admin site assets api', () => {
   it('rejects unsupported slots including svg phase-1', async () => {
     const svgSlot = await postUpload(createFaviconFormData('svg', createPngBuffer(64, 64)));
     expect(svgSlot.status).toBe(400);
-    expect(svgSlot.payload.errors?.[0]).toContain('png / appleTouchIcon');
+    expect(svgSlot.payload.errors?.[0]).toContain('png or appleTouchIcon');
 
     const bogusSlot = await postUpload(createFaviconFormData('logo', createPngBuffer(64, 64)));
     expect(bogusSlot.status).toBe(400);

@@ -5,10 +5,10 @@ import type {
 
 const getDiagnosticHeadline = (diagnostic: ThemeSettingsReadDiagnostic): string => {
   const fileName = diagnostic.path.split('/').pop() || diagnostic.path;
-  if (diagnostic.code === 'invalid-json') return `${fileName} 格式错误`;
-  if (diagnostic.code === 'invalid-root') return `${fileName} 结构错误`;
-  if (diagnostic.code === 'schema-mismatch') return `${fileName} 配置不一致`;
-  return `${fileName} 读取失败`;
+  if (diagnostic.code === 'invalid-json') return `Invalid format in ${fileName}`;
+  if (diagnostic.code === 'invalid-root') return `Invalid structure in ${fileName}`;
+  if (diagnostic.code === 'schema-mismatch') return `Inconsistent settings in ${fileName}`;
+  return `Could not read ${fileName}`;
 };
 
 const createDiagnosticMeta = (label: string, value: string, options: { mono?: boolean } = {}): HTMLElement => {
@@ -38,7 +38,7 @@ const createDiagnosticDetails = (value: string): HTMLElement => {
 
   const summary = document.createElement('summary');
   summary.className = 'admin-banner__details-summary';
-  summary.textContent = '原始报错';
+  summary.textContent = 'Original error';
 
   const body = document.createElement('code');
   body.className = 'admin-banner__details-body';
@@ -57,17 +57,17 @@ const createDiagnosticListItem = (diagnostic: ThemeSettingsReadDiagnostic): HTML
   title.textContent = getDiagnosticHeadline(diagnostic);
   item.appendChild(title);
 
-  item.appendChild(createDiagnosticMeta('文件', diagnostic.path, { mono: true }));
+  item.appendChild(createDiagnosticMeta('files', diagnostic.path, { mono: true }));
 
   if (typeof diagnostic.line === 'number' && typeof diagnostic.column === 'number') {
-    item.appendChild(createDiagnosticMeta('位置', `第 ${diagnostic.line} 行，第 ${diagnostic.column} 列`));
+    item.appendChild(createDiagnosticMeta('Position', `Line ${diagnostic.line}, column ${diagnostic.column}`));
   }
 
   if (diagnostic.detail) {
     if (shouldCollapseDiagnosticDetail(diagnostic.detail)) {
       item.appendChild(createDiagnosticDetails(diagnostic.detail));
     } else {
-      item.appendChild(createDiagnosticMeta('说明', diagnostic.detail, { mono: true }));
+      item.appendChild(createDiagnosticMeta('Details', diagnostic.detail, { mono: true }));
     }
   }
 

@@ -103,7 +103,7 @@ const bitsImage = z.object({
       if (!normalizeBitsImageSource(value)) {
         ctx.addIssue({
           code: 'custom',
-          message: 'images[].src 只允许 public/** 下的相对图片路径或 https:// 远程 URL，不要带 public/、不要以 / 开头，也不要使用 http、..、?、#'
+          message: 'images[].src must be an image path relative to public/ or an HTTPS URL. Local paths cannot start with public/ or /. Do not use HTTP, .., ?, or #.'
         });
       }
     })
@@ -120,7 +120,7 @@ const bitsAuthorAvatar = z
     if (normalized === undefined) {
       ctx.addIssue({
         code: 'custom',
-        message: 'author.avatar 只允许相对图片路径（例如 author/avatar.webp），不要带 public/、不要以 / 开头，也不要使用 URL、..、?、#'
+        message: 'author.avatar must be a relative image path such as author/avatar.webp. It cannot start with public/ or / or contain a URL, .., ?, or #.'
       });
       return;
     }

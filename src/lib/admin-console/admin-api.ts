@@ -82,13 +82,13 @@ export const validateAdminJsonWriteRequest = (
   request: Request,
   currentUrl: URL,
   targetLabel: string,
-  actionLabel = '写入'
+  actionLabel = 'write'
 ): AdminWriteRequestValidation | null => {
   const contentType = request.headers.get('content-type')?.toLowerCase() ?? '';
   if (!contentType.includes('application/json')) {
     return {
       status: 415,
-      error: `仅允许 application/json 请求${actionLabel} ${targetLabel}`
+      error: `Use an application/json request to ${actionLabel} ${targetLabel}`
     };
   }
 
@@ -100,14 +100,14 @@ export const validateAdminJsonWriteRequest = (
   if (!requestOrigin) {
     return {
       status: 403,
-      error: `${actionLabel}请求缺少来源标识，仅允许从当前开发站点同源提交`
+      error: `The ${actionLabel} request has no origin. Submit it from the current development site.`
     };
   }
 
   if (requestOrigin !== currentOrigin) {
     return {
       status: 403,
-      error: `仅允许从当前开发站点同源${actionLabel} ${targetLabel}`
+      error: `Only the current development site can ${actionLabel} ${targetLabel}`
     };
   }
 
@@ -118,13 +118,13 @@ export const validateAdminFormDataWriteRequest = (
   request: Request,
   currentUrl: URL,
   targetLabel: string,
-  actionLabel = '上传'
+  actionLabel = 'Upload'
 ): AdminWriteRequestValidation | null => {
   const contentType = request.headers.get('content-type')?.toLowerCase() ?? '';
   if (!contentType.includes('multipart/form-data')) {
     return {
       status: 415,
-      error: `仅允许 multipart/form-data 请求${actionLabel} ${targetLabel}`
+      error: `Use a multipart/form-data request to ${actionLabel} ${targetLabel}`
     };
   }
 
@@ -136,14 +136,14 @@ export const validateAdminFormDataWriteRequest = (
   if (!requestOrigin) {
     return {
       status: 403,
-      error: `${actionLabel}请求缺少来源标识，仅允许从当前开发站点同源提交`
+      error: `The ${actionLabel} request has no origin. Submit it from the current development site.`
     };
   }
 
   if (requestOrigin !== currentOrigin) {
     return {
       status: 403,
-      error: `仅允许从当前开发站点同源${actionLabel} ${targetLabel}`
+      error: `Only the current development site can ${actionLabel} ${targetLabel}`
     };
   }
 
@@ -184,7 +184,7 @@ export const readAdminJsonRequestBody = async (
     return {
       ok: false,
       status: 400,
-      error: '请求体不是合法 JSON'
+      error: 'The request body is not valid JSON'
     };
   }
 };

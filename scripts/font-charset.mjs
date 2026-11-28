@@ -10,7 +10,8 @@ const ASCII_LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const ASCII_DIGITS = '0123456789';
 const ASCII_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 const CJK_PUNCT = '，。！？；：、（）《》〈〉「」『』【】〔〕“”‘’—…·•';
-const EXTRA_SPACES = ' \u00A0\u3000';
+// Keep the charset independent of the checkout's line endings.
+const EXTRA_SPACES = '\r\n \u00A0\u3000';
 
 const EXTRA_CHARS = [
   ASCII_LETTERS,
@@ -98,7 +99,7 @@ const main = async () => {
     try {
       committed = await fs.readFile(OUTPUT_PATH, 'utf8');
     } catch (_) {
-      console.error('[check:font-charset] Missing charset file / 缺少字符集文件');
+      console.error('[check:font-charset] Missing charset file');
       console.error(`- expected path: ${OUTPUT_PATH}`);
       console.error('- fix: run `npm run font:build`');
       process.exit(1);
@@ -107,7 +108,7 @@ const main = async () => {
     const committedSet = new Set(committed.replace(/\n$/, ''));
     const missing = sorted.filter((ch) => !committedSet.has(ch));
     if (missing.length > 0) {
-      console.error('[check:font-charset] Charset is stale / 字符集已过期，字体子集缺少以下字符：');
+      console.error('[check:font-charset] Charset is stale');
       console.error(`- missing characters (${missing.length}): ${missing.join('')}`);
       console.error('- fix: run `npm run font:build` and commit the regenerated fonts.');
       process.exit(1);
@@ -115,7 +116,7 @@ const main = async () => {
 
     const stale = Array.from(committedSet).filter((ch) => !charset.has(ch));
     if (stale.length > 0) {
-      console.error('[check:font-charset] Charset has stale characters / 字符集含已不再使用的字符：');
+      console.error('[check:font-charset] Charset has stale characters');
       console.error(`- stale characters (${stale.length}): ${stale.join('')}`);
       console.error('- fix: run `npm run font:build` and commit the regenerated fonts.');
       process.exit(1);
@@ -132,7 +133,7 @@ const main = async () => {
     }
     const committedHash = createHash('sha256').update(committed).digest('hex');
     if (stamp !== committedHash) {
-      console.error('[check:font-charset] Font subsets are stale / 字体子集未随字符集重生成：');
+      console.error('[check:font-charset] Font subsets are stale');
       console.error(`- expected stamp (${stampPath}): ${committedHash}`);
       console.error(`- actual stamp: ${stamp || '(missing)'}`);
       console.error('- fix: run `npm run font:subset` (or `npm run font:build`) and commit the regenerated fonts.');

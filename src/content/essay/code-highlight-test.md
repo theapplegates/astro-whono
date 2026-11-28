@@ -1,12 +1,12 @@
 ---
-title: 代码高亮测试
-description: 测试不同编程语言的语法高亮效果
+title: Syntax Highlighting Test
+description: Examples of syntax highlighting across several programming languages
 date: 2026-01-05
-tags: ["代码", "测试"]
+tags: ["Code", "Testing"]
 draft: false
 ---
 
-本文测试主题对各种编程语言的代码高亮支持。
+These examples show how the theme highlights code in different languages.
 
 ## TypeScript
 
@@ -100,4 +100,4 @@ site:
       url: https://github.com/johndoe
 ```
 
-代码高亮使用 Shiki，支持 100+ 种编程语言。
+The theme uses Shiki for syntax highlighting in more than 100 programming languages.

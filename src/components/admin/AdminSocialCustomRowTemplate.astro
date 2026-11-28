@@ -22,7 +22,7 @@ const { socialIconOptions, customSocialIconOptions, defaultCustomSocialIconKey }
 <template id="site-social-custom-row-template">
   <article class="admin-row admin-row--interactive admin-row--table admin-table__row admin-social-row" data-social-custom-row>
     <label class="admin-social-field admin-social-field--order admin-field--compact">
-      <span class="sr-only">位置排序</span>
+      <span class="sr-only">Display order</span>
       <input
         class="admin-field__control admin-field__control--quiet admin-social-order"
         data-social-custom-field="order"
@@ -50,7 +50,7 @@ const { socialIconOptions, customSocialIconOptions, defaultCustomSocialIconKey }
         }
       </span>
       <label class="admin-social-platform-select">
-        <span class="sr-only">平台</span>
+        <span class="sr-only">Platform</span>
         <select class="admin-field__control admin-field__control--quiet" data-social-custom-field="iconKey" name="site-social-custom-icon-key[]">
           {
             customSocialIconOptions.map((option) => (
@@ -67,7 +67,7 @@ const { socialIconOptions, customSocialIconOptions, defaultCustomSocialIconKey }
 
     <div class="admin-social-field admin-social-field--href admin-social-link-inline admin-field--compact">
       <label class="admin-social-link-label" hidden>
-        <span class="sr-only">自定义名称</span>
+        <span class="sr-only">Custom name</span>
         <input
           class="admin-field__control admin-field__control--quiet"
           data-social-custom-field="label"
@@ -75,11 +75,11 @@ const { socialIconOptions, customSocialIconOptions, defaultCustomSocialIconKey }
           type="text"
           autocomplete="off"
           spellcheck="false"
-          placeholder="自定义名称"
+          placeholder="Custom name"
         />
       </label>
       <label class="admin-social-link-href">
-        <span class="sr-only">链接地址</span>
+        <span class="sr-only">Link address</span>
         <input
           class="admin-field__control admin-field__control--quiet"
           data-social-custom-field="href"
@@ -107,17 +107,17 @@ const { socialIconOptions, customSocialIconOptions, defaultCustomSocialIconKey }
           aria-pressed="true"
         >
           <AdminIcon name="eye" class="admin-social-action__icon" size={15} />
-          <span class="sr-only" data-social-custom-visible-label>隐藏链接</span>
+          <span class="sr-only" data-social-custom-visible-label>Hide link</span>
         </button>
         <button
           class="admin-btn admin-btn--tool admin-btn--compact admin-btn--icon admin-social-action admin-social-action--danger"
           type="button"
           data-social-custom-action="remove"
-          aria-label="删除链接"
-          title="删除链接"
+          aria-label="Delete link"
+          title="Delete link"
         >
           <AdminIcon name="trash" class="admin-social-action__icon" size={15} />
-          <span class="sr-only">删除链接</span>
+          <span class="sr-only">Delete link</span>
         </button>
       </div>
     </div>

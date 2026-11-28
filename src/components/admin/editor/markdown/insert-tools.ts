@@ -35,8 +35,8 @@ export type MarkdownAboutDirectiveInsertTool = {
   placement: Extract<MarkdownInsertPlacement, 'block'>;
 };
 
-export const MARKDOWN_DETAILS_SUMMARY_PLACEHOLDER = '标题';
-export const MARKDOWN_DETAILS_BODY_PLACEHOLDER = '内容';
+export const MARKDOWN_DETAILS_SUMMARY_PLACEHOLDER = 'Heading';
+export const MARKDOWN_DETAILS_BODY_PLACEHOLDER = 'Content';
 
 // 正文已有 `:::` 行（嵌套提示块或代码块里的示例）时加长外层围栏，否则外层会在第一个 `:::` 处提前结束。
 export const getMarkdownDirectiveFence = (body: string): string => {
@@ -52,14 +52,14 @@ export const buildMarkdownDetailsText = (
 };
 
 export const MARKDOWN_MATH_INSERT_TOOLS: readonly MarkdownMathInsertTool[] = [
-  { type: 'math', id: 'inlineMath', label: '行内公式', icon: 'sigma' },
-  { type: 'math', id: 'blockMath', label: '块级公式', icon: 'square-sigma' }
+  { type: 'math', id: 'inlineMath', label: 'Inline math', icon: 'sigma' },
+  { type: 'math', id: 'blockMath', label: 'Display math', icon: 'square-sigma' }
 ] as const;
 
 export const MARKDOWN_DETAILS_INSERT_TOOL: MarkdownDetailsInsertTool = {
   type: 'details',
   id: 'details',
-  label: '折叠内容',
+  label: 'Collapsible section',
   icon: 'list-collapse',
   text: buildMarkdownDetailsText(),
   placement: 'block'
@@ -67,7 +67,7 @@ export const MARKDOWN_DETAILS_INSERT_TOOL: MarkdownDetailsInsertTool = {
 
 export const MARKDOWN_MORE_SEPARATOR_INSERT_TOOL: MarkdownMoreSeparatorInsertTool = {
   type: 'moreSeparator',
-  label: '摘要分隔',
+  label: 'Excerpt break',
   icon: 'separator-horizontal',
   text: MARKDOWN_MORE_SEPARATOR_TEXT,
   placement: 'block'
@@ -77,11 +77,11 @@ export const MARKDOWN_ABOUT_DIRECTIVE_INSERT_TOOLS: readonly MarkdownAboutDirect
   {
     type: 'aboutDirective',
     id: 'friend',
-    label: '插入友链',
+    label: 'Insert friend link',
     icon: 'square-user-round',
     text: [
-      ':::friend{name="站点名称" url="https://example.com" avatar="https://example.com/avatar.png"}',
-      '一句介绍',
+      ':::friend{name="Site name" url="https://example.com" avatar="https://example.com/avatar.png"}',
+      'A short description',
       ':::'
     ].join('\n'),
     placement: 'block'
@@ -89,11 +89,11 @@ export const MARKDOWN_ABOUT_DIRECTIVE_INSERT_TOOLS: readonly MarkdownAboutDirect
   {
     type: 'aboutDirective',
     id: 'faq',
-    label: '插入问答',
+    label: 'Insert FAQ',
     icon: 'badge-question-mark',
     text: [
-      ':::faq{question="问题标题"}',
-      '回答内容',
+      ':::faq{question="Question"}',
+      'Answer',
       ':::'
     ].join('\n'),
     placement: 'block'
@@ -101,15 +101,15 @@ export const MARKDOWN_ABOUT_DIRECTIVE_INSERT_TOOLS: readonly MarkdownAboutDirect
   {
     type: 'aboutDirective',
     id: 'siteInfo',
-    label: '插入本站资料',
+    label: 'Insert site details',
     icon: 'info',
-    text: '::site-info{name="站点名称" url="https://example.com" description="一句介绍" avatar="https://example.com/avatar.png"}',
+    text: '::site-info{name="Site name" url="https://example.com" description="A short description" avatar="https://example.com/avatar.png"}',
     placement: 'block'
   },
   {
     type: 'aboutDirective',
     id: 'contactLinks',
-    label: '插入联系方式',
+    label: 'Insert contact links',
     icon: 'link-2',
     text: '::contact-links',
     placement: 'block'

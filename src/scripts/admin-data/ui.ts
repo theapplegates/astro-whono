@@ -164,7 +164,7 @@ export const createAdminDataUi = ({
     errors: readonly string[],
     options: AdminDataErrorOptions = {}
   ) => {
-    errorTitleEl.textContent = options.title ?? '导入导出未完成';
+    errorTitleEl.textContent = options.title ?? 'Import or export incomplete';
 
     if (options.message) {
       errorMessageEl.hidden = false;
@@ -279,12 +279,12 @@ export const createAdminDataUi = ({
     const badge = document.createElement('span');
     badge.className = 'admin-data-terminal__list-badge';
     badge.textContent = String(count);
-    badge.title = `${count} 处字段`;
-    badge.setAttribute('aria-label', `${count} 处字段`);
+    badge.title = `Fields changed: ${count}`;
+    badge.setAttribute('aria-label', `Fields changed: ${count}`);
     return badge;
   };
 
-  const normalizeChangedPathLabel = (path: string): string => path === 'root' ? '(整个分组)' : path;
+  const normalizeChangedPathLabel = (path: string): string => path === 'root' ? '(entire group)' : path;
 
   const createChangeValueRow = (
     label: string,
@@ -368,8 +368,8 @@ export const createAdminDataUi = ({
       const values = document.createElement('div');
       values.className = 'admin-data-terminal__change-values';
       values.append(
-        createChangeValueRow('当前', change.before, 'current'),
-        createChangeValueRow('导入', change.after, 'imported')
+        createChangeValueRow('Current', change.before, 'current'),
+        createChangeValueRow('Import', change.after, 'imported')
       );
 
       item.append(head, values);
@@ -419,8 +419,8 @@ export const createAdminDataUi = ({
   const resetPreview = () => {
     showPreviewEmpty({
       state: 'idle',
-      title: '等待导入快照',
-      body: '选择 JSON 快照并执行 dry-run 后，此处显示预览结果'
+      title: 'Waiting for a snapshot',
+      body: 'Choose a JSON snapshot and run a dry run to preview changes here.'
     });
   };
 
@@ -443,8 +443,8 @@ export const createAdminDataUi = ({
     if (changedGroups.length === 0) {
       previewBodyEl.textContent = options.body ?? '';
       const cleanState = createResultItem(
-        '当前导入快照与本地 settings 一致',
-        'dry-run 未检测到需要写入的分组，可以继续保留当前本地配置。'
+        'The snapshot matches the local settings',
+        'The dry run found no changes to write. You can keep the current settings.'
       );
       resultListEl.appendChild(
         cleanState.item
@@ -458,7 +458,7 @@ export const createAdminDataUi = ({
     );
     if (options.state === 'diff') {
       previewBodyEl.classList.add('admin-data-terminal__section-body--summary');
-      previewBodyEl.textContent = `${changedGroups.length} 个分组待更新，共 ${totalChangedCount} 处字段将变更`;
+      previewBodyEl.textContent = `Groups to update: ${changedGroups.length}. Fields to change: ${totalChangedCount}.`;
     }
 
     const fragment = document.createDocumentFragment();
@@ -468,7 +468,7 @@ export const createAdminDataUi = ({
 
       const changedCount = getWriteResultChangedFieldCount(result);
       const resultItem = createResultItem(
-        `${GROUP_LABELS[group]} · ${result.written ? '已写入' : '待更新'}`,
+        `${GROUP_LABELS[group]} · ${result.written ? 'written' : 'pending'}`,
         GROUP_FILES[group],
         {
           marker: '#',
@@ -496,7 +496,7 @@ export const createAdminDataUi = ({
 
     const dropzoneMetaFields: DropzoneMetaField[] = [
       {
-        label: '创建时间',
+        label: 'Created',
         value: formatManifestCreatedAt(bundle.manifest.createdAt),
         wide: true
       },
@@ -515,8 +515,8 @@ export const createAdminDataUi = ({
         compact: true
       },
       {
-        label: '不包含',
-        value: bundle.manifest.excludes.length > 0 ? bundle.manifest.excludes.join(', ') : '（无）',
+        label: 'Excludes',
+        value: bundle.manifest.excludes.length > 0 ? bundle.manifest.excludes.join(', ') : '(none)',
         wide: true
       }
     ];
@@ -575,10 +575,10 @@ export const createAdminDataUi = ({
   };
 
   const showBootstrapError = (message: string) => {
-    setStatus('error', '初始化失败');
+    setStatus('error', 'Initialization failed');
     showPreviewEmpty({
       state: 'error',
-      title: 'Data Console 初始化失败',
+      title: 'Data Console initialization failed',
       body: message
     });
   };

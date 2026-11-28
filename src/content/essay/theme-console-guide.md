@@ -1,71 +1,71 @@
 ---
-title: Theme Console 配置指南
-description: 说明 astro-whono 本地 Theme Console 在开发环境下的适用范围、页面分组、配置落点与保存机制。
-badge: 指南
+title: Theme Console Guide
+description: Configure the theme locally, find the right settings, and understand how your changes are saved.
+badge: Guide
 date: 2026-04-26
 updatedAt: 2026-11-05
-tags: [ "Theme Console", "指南"]
+tags: [ "Theme Console", "Guide" ]
 draft: false
 ---
 
-astro-whono 提供一个本地 Theme Console，用于在开发环境中集中管理主题级配置。
+Use the local Theme Console to manage theme-wide settings during development.
 
-Theme Console 的入口是 `/admin/theme/`。它主要覆盖站点信息、侧栏、首页、内页文案，以及部分阅读与代码显示选项，便于在 fork 或 clone 后快速调整站点主题设置。
+Open `/admin/theme/` after forking or cloning the project. You can change site details, the sidebar, the home page, section text, and options for reading and code display.
 
-:::note[开发环境]
-`/admin/theme/` 仅在开发环境可操作。生产环境访问时，只显示本地开发提示，不提供写入能力。
+:::note[Development only]
+The Theme Console is editable in development. On a production site, this route displays a notice about running the local server.
 :::
 
-## 本地启动与入口
+## Open the console
 
-本地开发时，可通过以下命令启动项目：
+Start the project locally.
 
 ```bash
 npm install
 npm run dev
 ```
 
-默认情况下，开发服务器会运行在 `http://localhost:4321/`。启动后可直接访问：
+The server normally runs at `http://localhost:4321/`. Once it starts, visit the following address.
 
 ```text
 http://localhost:4321/admin/theme/
 ```
 
-如果本地修改了开发端口，请将 `4321` 替换为实际端口。
+If your development server uses another port, substitute it for `4321`.
 
-`/admin/` 是后台的 Site Overview 入口，用于查看站点快照。Theme Console 位于 `/admin/theme/`，使用时注意区分这两个入口。
+Open `/admin/` for a snapshot of the site. Go to `/admin/theme/` to edit settings.
 
-## 开发与生产环境
+## Development and production
 
-Theme Console 是面向本地维护者的配置工具，不同环境下的表现如下：
+What you can do depends on where the console runs.
 
-- 开发环境：`/admin/theme/` 可读取和保存主题配置
-- 生产环境：`/admin/theme/` 只保留本地开发提示，不显示可写表单
-- `/api/admin/settings/`：仅开发环境可用，不作为公开 API 使用
+- In development, `/admin/theme/` can read and save settings.
+- In production, the page shows a local-development notice.
+- `/api/admin/settings/` is available only to the local development site.
 
-## 适用范围
+## What you can configure
 
-Theme Console 当前适合处理以下几类配置：
+The Theme Console covers the following settings.
 
-- 站点标题、默认语言、默认 SEO 描述
-- 站点图标（浏览器标签页 / 触摸图标）
-- 页脚年份与版权文案
-- `/admin/` Overview 对外展示开关与关闭态文案
-- 社交链接及其排序
-- 侧栏站点名、引用文案、导航顺序与显隐
-- 侧栏动作图标（阅读模式 / RSS / 主题切换 / 站点概览入口）
-- 首页 Hero、首页导语及首页内部入口
-- `/essay/`、`/archive/`、`/bits/`、`/memo/`、`/about/` 的主副标题
-- 文章元信息显示选项
-- 文章页右侧目录开关
-- 文章页底部的标签、上一篇 / 下一篇与分享按钮
-- 代码块行号
-- 正文 / 文案 / 等宽 / 品牌四个角色的排版字体
+- Site title, default language, and default SEO description
+- Browser tab and mobile touch icons
+- Footer years and copyright text
+- Public visibility of `/admin/` and its message when private
+- Social links and their order
+- Sidebar site name, quotation, navigation order, and visibility
+- Sidebar actions for reading mode, RSS, theme switching, and the site overview
+- Home page hero image, introduction, and internal links
+- Titles and subtitles for `/essay/`, `/archive/`, `/bits/`, `/memo/`, and `/about/`
+- Article metadata
+- Table of contents on the right side of article pages
+- Footer tags, previous and next links, and share buttons
+- Code block line numbers
+- Fonts for body text, copy, code, and branding
 
 
-## 配置文件
+## Settings files
 
-保存后的设置会按分组自动写入 `src/data/settings/`：
+The console saves each group to its own file under `src/data/settings/`.
 
 ```text
 src/data/settings/
@@ -76,136 +76,136 @@ src/data/settings/
   ui.json
 ```
 
-> 若 `src/data/settings/*.json` 尚不存在，首次在 `/admin/theme/` 保存时会自动生成。
+> If these JSON files do not yet exist, the first save in `/admin/theme/` creates them.
 
-Theme Console 管理的是仓库内的主题配置，相关改动仍可通过 Git 进行跟踪和回退。
+Git tracks these settings alongside your project, so you can review or revert changes.
 
-主题配置的读取顺序固定为：`src/data/settings/*.json` 优先，其次读取 legacy 配置，最后使用项目默认值。这里的 legacy 配置主要来自 `site.config.mjs` 和组件内默认常量。<br>
-也就是说，刚 clone 项目时可以先使用默认配置；只要在 Theme Console 中保存过一次，就会生成可跟踪的 settings JSON。
+The theme reads `src/data/settings/*.json` first, then legacy settings from `site.config.mjs` and component constants, then the project defaults.<br>
+A fresh clone works with the defaults. Saving in the console creates settings files you can commit.
 
-## 页面分组
+## Settings tabs
 
-`/admin/theme/` 顶部有 6 个分组标签：站点、侧栏、首页、页面、文章、字体，一次显示一组。切换分组不影响已填写的内容，保存、检查配置与重置更改对全部分组一起生效。
+The console has six tabs for Site, Sidebar, Home, Page, Article, and Typography. Switching tabs keeps your edits. **Save**, **Check settings**, and **Reset changes** apply across all tabs.
 
-当前分组记录在地址栏（如 `/admin/theme/#sidebar`），刷新后保持不变。
+The address includes the active tab, such as `/admin/theme/#sidebar`, so refreshing reopens it.
 
-### 站点
+### Site
 
-「站点」负责站点层面的基础信息：
+The Site tab contains the following settings.
 
-- 站点标题
-- 默认语言
-- 默认 SEO 描述
-- 页脚年份与版权文案
-- `/admin/` Overview 是否对外展示，以及关闭时显示的文案
-- 站点图标（浏览器标签页 / 触摸图标）
-- 社交链接
+- Site title
+- Default language
+- Default SEO description
+- Footer years and copyright text
+- Public visibility and private message for the admin overview
+- Browser tab and mobile touch icons
+- Social links
 
-站点图标支持上传正方形 PNG（16-512px，256KB 以内），分别对应浏览器标签页图标与移动端触摸图标；文件以内容哈希命名写入 `public/images/site/`，替换后不受浏览器图标缓存影响。自定义标签页图标后，主题默认的 SVG / PNG 图标不再输出；触摸图标独立回退，未自定义时保持主题默认。图标文件缺失时站点自动回退主题默认图标，不影响构建。SVG 图标暂不支持上传，可直接替换 `public/favicon.svg`（手工维护的固定路径不带缓存戳，替换内容后浏览器可能仍显示旧图标）。
+Upload a square PNG between 16 and 512 pixels per side, up to 256 KB, for either icon. Files are saved under `public/images/site/` with a content hash in the name so browsers pick up replacements. A custom tab icon replaces the theme’s tab icons. The touch icon falls back independently. Missing icons fall back to the theme defaults and the build can continue. To use a custom SVG, replace `public/favicon.svg` manually. Browsers may cache that fixed path.
 
-> ![站点分组截图](./theme-console/theme-console-site.webp)
+> ![Site settings in the Theme Console](./theme-console/theme-console-site.webp)
 
-### 侧栏
+### Sidebar
 
-「侧栏」负责壳层与导航相关配置：
+Use the Sidebar tab to configure the navigation and the surrounding layout.
 
-- 侧栏站点名
-- 侧栏引用文案
-- 侧栏分隔线样式
-- 侧栏动作图标显隐（阅读模式 / RSS / 主题切换 / 站点概览）
-- 导航名称、排序、后缀字符与显隐状态
+- Site name in the sidebar
+- Sidebar quotation
+- Divider style
+- Visibility of the reading mode, RSS, theme switcher, and overview icons
+- Navigation labels, order, suffixes, and visibility
 
-> ![侧栏分组截图](./theme-console/theme-console-sidebar.webp)
+> ![Sidebar settings in the Theme Console](./theme-console/theme-console-sidebar.webp)
 
-### 首页
+### Home
 
-「首页」负责首页展示相关配置：
+The Home tab controls the first page readers see.
 
-- Hero 图片地址与说明文字
-- Hero 显隐
-- 首页导语主文案
-- 首页导语补充文案
-- 补充导语中的主链接与第二链接
+- Hero image source and alt text
+- Hero image visibility
+- Main introduction
+- Additional introduction text
+- First and optional second link in the additional text
 
-> ![首页分组截图](./theme-console/theme-console-home.webp)
+> ![Home settings in the Theme Console](./theme-console/theme-console-home.webp)
 
-首页补充导语仍采用固定句式，后台只开放了文案和入口选择，尽量保持首页结构稳定。当前可选入口包括 `archive`、`essay`、`bits`、`memo`、`about` 和 `tag`。
-
-
-### 页面
-
-「页面」负责各内页的标题与默认作者：
-
-- `/essay/` 页面主副标题
-- `/archive/` 页面主副标题
-- `/bits/` 页面主副标题
-- `/memo/` 页面主副标题
-- `/about/` 页面主副标题
-- `/bits/` 默认作者名与头像
-
-> ![页面分组截图](./theme-console/theme-console-page.webp)
-
-### 文章
-
-「文章」负责文章页的显示选项：
-
-- 文章元信息是否显示日期、标签、字数、阅读时长
-- 文章标签的位置：标题下方、正文底部和列表可分别开关，默认文章页只在正文底部显示
-- 文章底部是否显示上一篇 / 下一篇
-- 文章底部显示哪些分享按钮：可选 X、Facebook、微博、Telegram、LinkedIn、邮件、分享卡片和复制链接，全部取消后不显示；未设置 `SITE_URL` 时只有分享卡片和复制链接生效
-- 文章页（`/archive/` 详情页）是否显示右侧目录：目录只在 1440px 及以上的宽屏显示，少于 2 个章节标题的文章不显示
-- 是否在代码块中显示行号
-
-> ![文章分组截图](./theme-console/theme-console-article.webp)
-
-### 字体
-
-「字体」负责四个排版字体角色的选择：
-
-- 正文字体（文章正文与标题）
-- 文案字体（导语、关于页等场景）
-- 等宽字体（代码块与行内代码）
-- 品牌字体（侧栏站点名与引言）
-
-保存后写入 `src/data/settings/ui.json`，下次构建生效。字体的来源、体积与添加自定义字体的方式见下文「排版字体」。
-
-> ![字体分组截图](./theme-console/theme-console-typography.webp)
+The additional line combines your text with links in a fixed order. Choose destinations from `archive`, `essay`, `bits`, `memo`, `about`, and `tag`.
 
 
-## 排版字体
+### Page
 
-四个字体角色各自从一组字体卡片中选择：卡片以该字体实际渲染预览字样，并标注来源，便于按需取舍。内置选项分三类来源：
+The Page tab sets section titles, subtitles, and the default Bits author.
 
-- **系统字体**：使用访客设备上已有的字体，不产生下载。
-- **自托管字体**：字体文件随站点构建产物一并分发，访客不经过任何外部 CDN，页面不请求第三方。
-- **在线获取字体**：构建时从开源字体库（fontsource / Google Fonts）下载后自托管，页面同样零第三方请求，但构建机需要能访问对应字体源。
+- `/essay/` title and subtitle
+- `/archive/` title and subtitle
+- `/bits/` title and subtitle
+- `/memo/` title and subtitle
+- `/about/` title and subtitle
+- `/bits/` default author name and avatar
 
-中文字体单字重通常在 1 MB 以上，系统字体则零下载，可据此在观感与体积之间权衡。
+> ![Page settings in the Theme Console](./theme-console/theme-console-page.webp)
 
-### 添加卡片列表以外的字体
+### Article
 
-卡片选项来自字体注册表 `src/lib/fonts/registry.ts`。需要列表之外的字体时，在 `THEME_FONT_REGISTRY` 末尾补上这款字体的一段配置即可，选择卡片、校验与页面样式随之生效，无需改动其他文件。
+Use the Article tab to choose what appears alongside your writing.
 
-为保证构建可复现、页面无第三方请求，注册表只接受预先登记的字体，界面不支持直接填写任意字体名。每款字体按获取方式选择一种写法，各字段含义见文件内注释：
+- Show the publication date, tags, word count, and estimated reading time.
+- Choose tag placement separately for the header, footer, and lists. By default, an article shows its tags in the footer.
+- Turn previous and next article links on or off.
+- Choose share buttons for X, Facebook, Weibo, Telegram, LinkedIn, email, share cards, and copying links. Clear all to hide them. Without `SITE_URL`, only share cards and copying links are available.
+- Show a table of contents beside `/archive/` articles. It appears at widths of 1440px and above when there are at least two section headings.
+- Show line numbers in code blocks.
 
-| 获取方式 | 适用场景 | 关键字段 |
+> ![Article settings in the Theme Console](./theme-console/theme-console-article.webp)
+
+### Typography
+
+Choose a font for each of the four roles.
+
+- Body font for article text and headings
+- Copy font for introductions and the About page
+- Monospace font for code blocks and inline code
+- Brand font for the sidebar name and quotation
+
+Saving writes these choices to `src/data/settings/ui.json`. They take effect on the next build. The next section explains font sources, sizes, and custom options.
+
+> ![Typography settings in the Theme Console](./theme-console/theme-console-typography.webp)
+
+
+## Fonts and typography
+
+Each font card shows a sample in the actual typeface and identifies its source. Fonts come from three places.
+
+- **System fonts** use typefaces already installed on the reader’s device.
+- **Self-hosted fonts** ship with your site. The browser loads them from your own domain.
+- **Fonts downloaded at build time** come from Fontsource or Google Fonts. The finished site serves local copies. The build machine needs access to the font provider.
+
+A single weight of a Chinese font is often over 1 MB. System fonts need no download, so weigh the appearance against the transfer size.
+
+### Add a font
+
+The cards come from `src/lib/fonts/registry.ts`. Add an entry to `THEME_FONT_REGISTRY` to make a typeface available to the picker, validation, and page styles.
+
+Registering fonts ahead of time keeps builds reproducible and lets the site serve fonts itself. Choose an acquisition method below. The registry documents the fields.
+
+| Method | Use case | Configuration |
 |---|---|---|
-| `system` | 系统字体栈 | `fallbacks`；不产生下载 |
-| `astro-fonts-api` | 开源在线字体 | `provider`（`fontsource` 在中国大陆可用性较好 / `google` 需可访问 fonts.google.com）、`familyName`；中文字体须声明 `subsets`（如 `['chinese-simplified', 'latin']`），否则中文字形不会被打包 |
-| `astro-fonts-api` + `provider: 'local'` | 离线或无外网构建 | 字体文件放入 `src/assets/fonts/` 并填写 `localVariants`，构建不依赖网络 |
-| `subset-pipeline` | 需要中文子集化压缩 | 另需源字体、`scripts/font-subset.mjs` 与 `global.css` 配套，参照现有默认字体 |
+| `system` | System font stack | Set `fallbacks`. No download is needed. |
+| `astro-fonts-api` | Open-source web font | Set `provider` and `familyName`. Fontsource is generally more accessible in mainland China. Google requires access to fonts.google.com. For Chinese glyphs include the appropriate `subsets`, such as `['chinese-simplified', 'latin']`. |
+| `astro-fonts-api` with `provider: 'local'` | Offline builds | Put the files in `src/assets/fonts/` and set `localVariants`. |
+| `subset-pipeline` | Subsetted Chinese fonts | Supply source fonts and configure `scripts/font-subset.mjs` and `global.css`, following the built-in fonts. |
 
-在线获取的字体若构建时下载失败，页面会自动回退到系统字体、构建不中断；运行 `SITE_URL=... npm run check:prod-artifacts` 会将这类静默降级报为显式错误。开发模式下切换这类字体后，需要重启开发服务器才能看到效果。
+If a font download fails, the build continues with a system fallback. Run `SITE_URL=... npm run check:prod-artifacts` to flag the fallback. Restart the dev server after switching to a build-time font.
 
 
-## 保存机制
+## Saving changes
 
-- 保存按 `site / shell / home / page / ui` 分组回写，不直接修改模板源码
-- 多数字段提供即时预览或明确的页面对应关系
-- 保存前会执行字段校验；未通过时自动切到第一个出错字段所在的分组，出错分组的标签上显示红点
-- 保存时会附带版本信息，用于避免并发修改造成的静默覆盖
-- 写入过程包含失败回滚，避免多文件半成功状态
+- Changes are written to the `site`, `shell`, `home`, `page`, and `ui` settings files.
+- Most fields offer an immediate preview or identify where their value appears.
+- Fields are validated before saving. The console opens the first tab with an error and marks affected tabs with a red dot.
+- Save requests include a revision so concurrent edits cannot silently overwrite each other.
+- A failed multi-file write rolls back to keep the files consistent.
 
 ---
 
-以上内容覆盖了 Theme Console 当前常用的配置入口与保存机制。如果在使用时发现配置异常或保存问题，欢迎提交 Issue。
+If a setting behaves unexpectedly or a save fails, please open an issue.

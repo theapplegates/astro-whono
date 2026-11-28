@@ -1,8 +1,8 @@
 export const LEGACY_MEMO_INTRO_LINES = [
-  '时间流经我们，如同风穿过回廊。',
-  '总有一些瞬间，携带着特别的气息或光亮，短暂停留后便消散。',
-  '有些感受，无法被镜头承载，有些记忆难以被影像收藏。',
-  '也许，为瞬间的感受留下一份文字备份，正是抵抗遗忘最温柔却最有效的方式。'
+  'Time moves through us like wind through a corridor.',
+  'Some moments carry a particular scent or light. They linger briefly, then pass.',
+  'A camera cannot hold every feeling, and a photograph cannot keep every memory.',
+  'Maybe writing down how a moment felt is the gentlest way to keep it from slipping away.'
 ] as const;
 
 export type MemoMarkdownSections = {

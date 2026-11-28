@@ -1,37 +1,37 @@
 ---
 ---
 
-你好，欢迎来到这里
+Welcome! It’s good to have you here.
 
-这是 Whono 主题的 about 页面示例
+This is the sample About page for the Whono theme.
 
-示例内容覆盖站点介绍、友链列表、常见问题与联系说明，可按实际站点替换。
+Use it to introduce your site, link to friends, answer common questions, and tell readers how to reach you.
 
-## 朋友们
+## Friends
 
 :::friend{name="Astro" url="https://astro.build/" avatar="https://cdn.nodeimage.com/i/LAW2Al4JZrPhfTs7ObHbisPLGwWuR6x5.webp"}
-用于构建高性能内容网站的前端框架
+A frontend framework for building fast, content-driven websites.
 :::
 
 :::friend{name="Whono" url="https://github.com/cxro/astro-whono" avatar="author/avatar.webp"}
-一个极简的双栏 Astro 主题
+A minimal two-column Astro theme.
 :::
 
 
-## 常见问题
+## Frequently asked questions
 
-:::faq{question="如何交换友链？"}
-可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:你的邮箱@example.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
+:::faq{question="How can we exchange links?"}
+Open a GitHub issue or [send me an email](mailto:you@example.com?subject=Link%20exchange&body=Site%20name%3A%20%0AURL%3A%20%0ADescription%3A%20%0AAvatar%3A%20). Please include your site’s name, URL, a short description, and an avatar.
 
-::site-info{name="Whono" url="https://astro.whono.me/" description="一个极简的双栏 Astro 主题" avatar="https://astro.whono.me/author/avatar.webp"}
+::site-info{name="Whono" url="https://astro.whono.me/" description="A minimal two-column Astro theme" avatar="https://astro.whono.me/author/avatar.webp"}
 :::
 
-:::faq{question="可以转载这里的内容吗？"}
-转载请注明出处；如果某篇文章单独标注了授权方式，以那篇文章的说明为准。
+:::faq{question="May I republish something from this site?"}
+Please credit the original source. If an article gives its own licensing terms, follow those terms.
 :::
 
-## 联系
+## Contact
 
-如果你有问题、建议，或想订阅更新，欢迎联系。
+Get in touch if you have a question or suggestion, or if you’d like to follow along.
 
 ::contact-links

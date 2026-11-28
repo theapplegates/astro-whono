@@ -8,66 +8,66 @@ import {
 ---
 
 <fieldset class="admin-section">
-  <legend class="admin-sr-only"><h2>文章设置</h2></legend>
+  <legend class="admin-sr-only"><h2>Article settings</h2></legend>
 
   <div class="admin-subsection" role="group" aria-labelledby="ui-article-meta-title" aria-describedby="ui-article-meta-tip">
     <div class="admin-subsection__head">
       <h3 id="ui-article-meta-title" class="admin-subsection__title">
-        <AdminHelpTip id="ui-article-meta-tip" text="文章标题下方的一行信息。字数与阅读时长只在详情页显示，移动端隐藏。">文章元信息</AdminHelpTip>
+        <AdminHelpTip id="ui-article-meta-tip" text="Information shown below the article title. Word count and reading time appear on article pages on larger screens.">Article details</AdminHelpTip>
       </h3>
     </div>
     <div class="admin-subsection__block" data-reveal-scope>
       <AdminSettingSwitch id="ui-article-meta-show-date" inputAttrs={{ 'data-reveal-source': true }}>
-        显示发布日期
+        Show publication date
         <label slot="aside" class="admin-setting__aside admin-field--compact" data-reveal-when-on>
-          <span>前缀</span>
+          <span>Prefix</span>
           <input
             id="ui-article-meta-date-label"
             class="admin-field__control"
             type="text"
             maxlength={ADMIN_ARTICLE_META_DATE_LABEL_MAX_LENGTH}
             autocomplete="off"
-            placeholder="发布于："
-            aria-label="发布日期前缀"
+            placeholder="Published"
+            aria-label="Publication date prefix"
           />
         </label>
       </AdminSettingSwitch>
     </div>
     <AdminSettingSwitch id="ui-article-meta-show-header-tags">
-      文章标题下方显示标签
-      <Fragment slot="description">最多显示 3 个。</Fragment>
+      Show tags below the article title
+      <Fragment slot="description">Shows up to three tags.</Fragment>
     </AdminSettingSwitch>
     <AdminSettingSwitch id="ui-article-meta-show-tags">
-      列表显示标签
-      <Fragment slot="description">首页和文章列表展示标签。</Fragment>
+      Show tags in lists
+      <Fragment slot="description">Display tags on the home page and in article lists.</Fragment>
     </AdminSettingSwitch>
-    <AdminSettingSwitch id="ui-article-meta-show-word-count">显示字数</AdminSettingSwitch>
-    <AdminSettingSwitch id="ui-article-meta-show-reading-time">显示阅读时长</AdminSettingSwitch>
+    <AdminSettingSwitch id="ui-article-meta-show-word-count">Show word count</AdminSettingSwitch>
+    <AdminSettingSwitch id="ui-article-meta-show-reading-time">Show reading time</AdminSettingSwitch>
     <p class="admin-help admin-preview">
-      <span class="admin-preview__label">预览</span>
-      <span id="article-meta-preview-value" class="admin-preview__value">发布于：2026-03-18 · 共 2,416 字 · 约 6 分钟</span>
+      <span class="admin-preview__label">Preview</span>
+      <span id="article-meta-preview-value" class="admin-preview__value">Published 2026-03-18 · 2,416 words · 11 min read</span>
     </p>
   </div>
 
   <div class="admin-subsection" role="group" aria-labelledby="ui-article-toc-title">
     <div class="admin-subsection__head">
-      <h3 id="ui-article-toc-title" class="admin-subsection__title">文章目录</h3>
+      <h3 id="ui-article-toc-title" class="admin-subsection__title">Table of contents</h3>
     </div>
     <AdminSettingSwitch id="ui-article-toc-show-entry">
-      显示右侧目录
-      <Fragment slot="description">仅 /archive/ 文章详情页，窗口宽度 1440px 及以上时显示。</Fragment>
+      Show table of contents on the right
+      <Fragment slot="description">Shown on /archive/ article pages when the window is at least 1440px wide.</Fragment>
     </AdminSettingSwitch>
   </div>
 
   <div class="admin-subsection" role="group" aria-labelledby="ui-article-footer-title">
     <div class="admin-subsection__head">
-      <h3 id="ui-article-footer-title" class="admin-subsection__title">文章底部</h3>
+      <h3 id="ui-article-footer-title" class="admin-subsection__title">Article footer</h3>
     </div>
     <AdminSettingSwitch id="ui-article-footer-show-tags">
-      显示标签
-      <Fragment slot="description">显示全部标签，可点击进入标签页。</Fragment>
+      Show tags
+      <Fragment slot="description">Show all tags as links to their tag pages.</Fragment>
     </AdminSettingSwitch>
-    <AdminSettingSwitch id="ui-article-footer-show-prev-next">显示上一篇 / 下一篇</AdminSettingSwitch>
+    <AdminSettingSwitch id="ui-article-footer-show-prev-next">Show previous and next articles</AdminSettingSwitch>
     <div
       class="admin-setting-choices"
       role="group"
@@ -75,9 +75,9 @@ import {
       aria-describedby="ui-article-footer-share-desc"
     >
       <div class="admin-setting__text">
-        <span id="ui-article-footer-share-title" class="admin-setting__title">分享按钮</span>
+        <span id="ui-article-footer-share-title" class="admin-setting__title">Share buttons</span>
         <p id="ui-article-footer-share-desc" class="admin-setting__desc">
-          全部取消则不显示。未设置 SITE_URL 时只有分享卡片和复制链接生效。
+          Clear all options to hide sharing. Without SITE_URL, only the share card and copy link actions are available.
         </p>
       </div>
       <div class="admin-setting-choices__list">
@@ -93,8 +93,8 @@ import {
 
   <div class="admin-subsection" role="group" aria-labelledby="ui-code-title">
     <div class="admin-subsection__head">
-      <h3 id="ui-code-title" class="admin-subsection__title">代码块</h3>
+      <h3 id="ui-code-title" class="admin-subsection__title">Code blocks</h3>
     </div>
-    <AdminSettingSwitch id="ui-code-line-numbers">显示行号</AdminSettingSwitch>
+    <AdminSettingSwitch id="ui-code-line-numbers">Show line numbers</AdminSettingSwitch>
   </div>
 </fieldset>

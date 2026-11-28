@@ -17,16 +17,16 @@ const { navIdOrder } = Astro.props;
 ---
 
 <fieldset class="admin-section">
-  <legend class="admin-sr-only"><h2>侧栏设置</h2></legend>
+  <legend class="admin-sr-only"><h2>Sidebar settings</h2></legend>
 
   <div class="admin-subsection">
     <div class="admin-fields admin-fields--2">
       <label class="admin-field">
-        <span class="admin-field__label">侧栏站点名</span>
+        <span class="admin-field__label">Sidebar site name</span>
         <input class="admin-field__control" id="shell-brand-title" type="text" autocomplete="off" />
       </label>
       <div class="admin-field">
-        <span class="admin-field__label" id="ui-layout-sidebar-divider-label">侧栏分隔线</span>
+        <span class="admin-field__label" id="ui-layout-sidebar-divider-label">Sidebar divider</span>
         <div class="admin-segmented" role="radiogroup" aria-labelledby="ui-layout-sidebar-divider-label">
           {
             ADMIN_SIDEBAR_DIVIDER_OPTIONS.map((option) => (
@@ -45,7 +45,7 @@ const { navIdOrder } = Astro.props;
         </div>
       </div>
       <label class="admin-field admin-field--full">
-        <span class="admin-field__label">侧栏引用文案</span>
+        <span class="admin-field__label">Sidebar quotation</span>
         <textarea class="admin-field__control" id="shell-quote" rows="4"></textarea>
       </label>
     </div>
@@ -54,25 +54,25 @@ const { navIdOrder } = Astro.props;
   <div class="admin-subsection" role="group" aria-labelledby="sidebar-icons-title" aria-describedby="sidebar-icons-tip">
     <div class="admin-subsection__head">
       <h3 id="sidebar-icons-title" class="admin-subsection__title">
-        <AdminHelpTip id="sidebar-icons-tip" text="选择侧栏底部显示的图标。">侧栏图标</AdminHelpTip>
+        <AdminHelpTip id="sidebar-icons-tip" text="Choose which icons appear at the bottom of the sidebar.">Sidebar icons</AdminHelpTip>
       </h3>
     </div>
     <AdminSettingSwitch id="ui-reading-entry">
       <UiIcon name="book-open" class="admin-setting__icon" size={15} strokeWidth={2} />
-      阅读模式
+      Reading mode
     </AdminSettingSwitch>
     <AdminSettingSwitch id="ui-sidebar-actions-show-rss-link">
       <UiIcon name="rss" class="admin-setting__icon" size={15} strokeWidth={2} />
-      RSS 订阅
+      RSS feed
     </AdminSettingSwitch>
     <AdminSettingSwitch id="ui-sidebar-actions-show-theme-toggle">
       <UiIcon name="moon" class="admin-setting__icon" size={15} strokeWidth={2} />
-      主题切换
+      Theme switcher
     </AdminSettingSwitch>
     <AdminSettingSwitch id="ui-sidebar-actions-show-admin-entry" rowId="ui-sidebar-actions-show-admin-entry-row">
       <UiIcon name="monitor-dot" class="admin-setting__icon" size={15} strokeWidth={2} />
-      站点概览 <code>/admin/</code>
-      <Fragment slot="description">需先在站点设置中公开概览页。</Fragment>
+      Site overview <code>/admin/</code>
+      <Fragment slot="description">Make the overview public in Site settings first.</Fragment>
     </AdminSettingSwitch>
   </div>
 
@@ -81,23 +81,23 @@ const { navIdOrder } = Astro.props;
       <h3 id="sidebar-nav-title" class="admin-subsection__title">
         <AdminHelpTip
           id="admin-nav-ornament-hint"
-          text={`后缀支持短文本/符号；留空隐藏，输入 ${ADMIN_NAV_ORNAMENT_DEFAULT} 还原默认。`}
-        >侧栏导航</AdminHelpTip>
+          text={`Use short text or a symbol. Leave blank to hide it, or enter ${ADMIN_NAV_ORNAMENT_DEFAULT} for the default.`}
+        >Sidebar navigation</AdminHelpTip>
       </h3>
     </div>
     <div class="admin-table admin-nav-table">
       <div class="admin-table__head admin-nav-header" aria-hidden="true">
-        <span class="admin-nav-header__center">位置</span>
-        <span>页面</span>
-        <span class="admin-nav-header__center">导航名称</span>
-        <span class="admin-nav-header__center">后缀</span>
-        <span class="admin-nav-header__center">显示</span>
+        <span class="admin-nav-header__center">Position</span>
+        <span>Page</span>
+        <span class="admin-nav-header__center">Navigation label</span>
+        <span class="admin-nav-header__center">Suffix</span>
+        <span class="admin-nav-header__center">Visible</span>
       </div>
       {
         navIdOrder.map((id, index) => (
           <div class="admin-row admin-row--interactive admin-row--table admin-table__row admin-nav-row" data-nav-id={id}>
             <label class="admin-nav-cell admin-nav-cell--order admin-field--compact">
-              <span class="sr-only">{id} 排序</span>
+              <span class="sr-only">{id} position</span>
               <input
                 class="admin-field__control admin-field__control--quiet admin-nav-order"
                 data-nav-field="order"
@@ -111,7 +111,7 @@ const { navIdOrder } = Astro.props;
             </label>
             <span class="admin-nav-cell admin-nav-cell--page">{id}</span>
             <label class="admin-nav-cell admin-nav-cell--label admin-field--compact">
-              <span class="sr-only">{id} 导航名称</span>
+              <span class="sr-only">{id} navigation label</span>
               <input
                 class="admin-field__control admin-field__control--quiet admin-nav-label"
                 data-nav-field="label"
@@ -121,7 +121,7 @@ const { navIdOrder } = Astro.props;
               />
             </label>
             <label class="admin-nav-cell admin-nav-cell--ornament admin-field--compact">
-              <span class="sr-only">{id} 导航后缀，留空表示不显示</span>
+              <span class="sr-only">{id} navigation suffix (leave blank to hide)</span>
               <input
                 class="admin-field__control admin-field__control--quiet admin-nav-ornament"
                 data-nav-field="ornament"
@@ -129,7 +129,7 @@ const { navIdOrder } = Astro.props;
                 type="text"
                 autocomplete="off"
                 maxlength={ADMIN_NAV_ORNAMENT_MAX_LENGTH}
-                placeholder="无"
+                placeholder="None"
                 aria-describedby="admin-nav-ornament-hint"
               />
             </label>
@@ -141,7 +141,7 @@ const { navIdOrder } = Astro.props;
                   name={`shell-nav-${id}-visible`}
                   type="checkbox"
                   role="switch"
-                  aria-label={`${id} 是否显示`}
+                  aria-label={`Show ${id}`}
                 />
                 <span class="admin-switch__track" aria-hidden="true"></span>
               </span>

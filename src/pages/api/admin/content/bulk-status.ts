@@ -35,21 +35,21 @@ export const POST: APIRoute = async ({ request, url }) => {
     return DEV_ONLY_NOT_FOUND_RESPONSE.clone();
   }
 
-  const requestError = validateAdminJsonWriteRequest(request, url, 'Content Console bulk status', '批量更新');
+  const requestError = validateAdminJsonWriteRequest(request, url, 'Content Console bulk status', 'bulk update');
   if (requestError) {
     return createAdminJsonErrorResponse(requestError.status, [requestError.error]);
   }
 
   const bodyResult = await readAdminJsonRequestBody(request, {
-    emptyBodyError: '请求体为空，请确认已发送 JSON 字符串'
+    emptyBodyError: 'The request body is empty. Send a JSON string.'
   });
   if (!bodyResult.ok) {
     return createAdminJsonErrorResponse(bodyResult.status, [bodyResult.error]);
   }
 
   if (!isRecord(bodyResult.body) || typeof bodyResult.body.targetDraft !== 'boolean') {
-    return createAdminJsonErrorResponse(400, ['请求体缺少 targetDraft 布尔值'], [
-      { path: 'targetDraft', message: '请求体缺少 targetDraft 布尔值' }
+    return createAdminJsonErrorResponse(400, ['The request body must include a targetDraft boolean'], [
+      { path: 'targetDraft', message: 'The request body must include a targetDraft boolean' }
     ]);
   }
 

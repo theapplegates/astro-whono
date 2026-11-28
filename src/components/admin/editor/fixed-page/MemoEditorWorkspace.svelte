@@ -306,30 +306,30 @@ const requestContentWrite = async () => {
         if (saveOutcome.revision) currentRevision = saveOutcome.revision;
         errors = [
           ...nextErrors,
-          '已载入磁盘最新版本作为冲突基线，当前编辑内容仍保留。请核对后再次保存，或通过“还原更改”载入磁盘版本。'
+          'Loaded the latest file as the baseline and kept your edits. Review them and save again, or choose “Revert changes” to load the file from disk.'
         ];
-        setStatus('warn', '检测到外部更新，草稿已保留');
+        setStatus('warn', 'External changes detected. Your draft has been kept.');
         return;
       }
 
       errors = nextErrors;
-      setStatus(saveOutcome.status === 409 ? 'warn' : 'error', saveOutcome.status === 409 ? '检测到外部更新' : '保存失败');
+      setStatus(saveOutcome.status === 409 ? 'warn' : 'error', saveOutcome.status === 409 ? 'External changes detected' : 'Save failed');
       return;
     }
 
     const result = saveOutcome.result;
     if (!result) {
-      errors = ['响应体缺少 result 字段，请检查开发日志'];
-      setStatus('error', '写入响应异常');
+      errors = ['The response is missing the result field. Check the development logs.'];
+      setStatus('error', 'Unexpected response while writing');
       return;
     }
 
     writeResult = result;
     commitLatestBody(saveOutcome.latestBody);
-    setStatus(result.changed ? 'ok' : 'ready', result.changed ? FIXED_PAGE_EDITOR_COPY.saved : '当前没有变更');
+    setStatus(result.changed ? 'ok' : 'ready', result.changed ? FIXED_PAGE_EDITOR_COPY.saved : 'No changes');
   } catch {
-    errors = ['保存请求失败，请稍后重试'];
-    setStatus('error', '保存请求失败');
+    errors = ['Could not save. Try again later.'];
+    setStatus('error', 'Save request failed');
   } finally {
     busy = false;
   }
@@ -355,7 +355,7 @@ const requestPreview = async (sourceSnapshot: string) => {
 
     const previewResult = previewOutcome.result;
     if (!previewOutcome.responseOk || !previewOutcome.payloadOk || !previewResult) {
-      previewError = previewOutcome.errors[0] ?? '预览生成失败，请检查响应与控制台日志';
+      previewError = previewOutcome.errors[0] ?? 'Could not generate the preview. Check the response and console logs.';
       return;
     }
 
@@ -363,7 +363,7 @@ const requestPreview = async (sourceSnapshot: string) => {
     previewWarnings = previewResult.warnings;
   } catch {
     if (previewRequest.signal.aborted || !previewRequest.isCurrent()) return;
-    previewError = '预览请求失败，请稍后重试';
+    previewError = 'Could not load the preview. Try again later.';
   } finally {
     if (previewRequest.isCurrent()) {
       previewBusy = false;
@@ -387,7 +387,7 @@ $effect(() => {
       isDirty: () => dirty,
       message: FIXED_PAGE_EDITOR_COPY.leaveConfirm,
       onBlocked: () => {
-        setStatus('warn', '请先保存或还原');
+        setStatus('warn', 'Save or revert your changes first');
       }
     }
   });
@@ -535,7 +535,7 @@ $effect(() => {
     actionLabel={FIXED_PAGE_EDITOR_COPY.actionLabel}
     moreLabel={FIXED_PAGE_EDITOR_COPY.moreLabel}
     saveLabel={FIXED_PAGE_EDITOR_COPY.saveLabel}
-    downloadLabel="下载源文件"
+    downloadLabel="Download source file"
     showDelete={editorAdapter.capabilities.delete}
     onSave={requestContentWrite}
     onReset={handleActionMenuReset}
@@ -577,7 +577,7 @@ $effect(() => {
     outlineListEnabled={false}
     outlineHeadingsTabLabel={FIXED_PAGE_EDITOR_COPY.outlineHeadingsTabLabel}
     outlineHeadingsTabIcon="square-chart-gantt"
-    outlineHeadingsEmptyText="暂无 H2/H3 标题"
+    outlineHeadingsEmptyText="No level 2 or 3 headings yet"
     outlinePanelLabel={FIXED_PAGE_EDITOR_COPY.outlinePanelLabel}
     onBodyScrollElementChange={setBodyScrollElement}
     onBodyOutlineJump={handleBodyOutlineJump}

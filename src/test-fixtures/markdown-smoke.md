@@ -6,20 +6,20 @@ title: Markdown Smoke Fixture
 
 ## Callout
 
-:::tip[一个小建议]
-这里是 smoke fixture 的 callout 内容。
+:::tip[A quick tip]
+This is the smoke test callout.
 :::
 
 ## Content Syntax
 
-这是 ==高亮== 文本，会议 10:30 开始，结局是 :spoiler[被模糊的内容]。
+This text is ==highlighted==. The meeting starts at 10:30. The ending is :spoiler[a surprise].
 
 :::spoiler
-整段模糊内容。
+A whole paragraph under a spoiler.
 :::
 
-:::details[折叠标题]
-折叠内容。
+:::details[Expandable section]
+Content inside the section.
 :::
 
 ## Code Block

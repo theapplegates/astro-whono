@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
+import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
 import { createPublicMarkdownConfig } from './src/plugins/markdown-pipeline.mjs';
@@ -8,7 +9,11 @@ import {
   getSelectedAstroApiFonts,
   resolveTypographyFromRawUiSettings
 } from './src/lib/fonts/registry';
-import { site, hasSiteUrl } from './site.config.mjs';
+// Astro evaluates its configuration before Vite loads the project's .env files.
+const mode = process.env.NODE_ENV ?? 'development';
+const { SITE_URL } = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'SITE_URL');
+if (SITE_URL !== undefined) process.env.SITE_URL ??= SITE_URL;
+const { site, hasSiteUrl } = await import('./site.config.mjs');
 
 const isProductionBuild = process.env.NODE_ENV === 'production';
 const SITEMAP_ROUTE_ROOTS = new Set(['about', 'admin', 'archive', 'bits', 'checks', 'essay', 'memo']);

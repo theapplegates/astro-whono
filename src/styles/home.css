@@ -40,10 +40,6 @@
   white-space: nowrap;
 }
 
-.intro__tail-punct {
-  margin-left: 0.12em;
-}
-
 .intro--serif {
   font-family: var(--font-readable);
 }

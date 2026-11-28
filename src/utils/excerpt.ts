@@ -1,7 +1,7 @@
 const MORE_REGEX = /<!--\s*more\s*-->/i;
 
 // 模糊内容不进入摘要、meta description 与搜索索引。块未闭合（如被 <!-- more --> 截断）时一直遮到结尾。
-const HIDDEN_TEXT_PLACEHOLDER = '[隐藏内容]';
+const HIDDEN_TEXT_PLACEHOLDER = '[Hidden content]';
 const SPOILER_BLOCK_RE = /^[ \t]*(:{3,})spoiler\b[^\n]*\n[\s\S]*?(?:^[ \t]*\1[ \t]*$|(?![\s\S]))/gm;
 const SPOILER_INLINE_RE = /:spoiler\[(?:[^[\]\\]|\\.|\[[^[\]]*\])+\](?:\{[^}\n]*\})?/g;
 // `:::note[标题]`、`:::details[问题]{open}` 等指令围栏行只保留标题。
@@ -73,3 +73,8 @@ export function deriveMarkdownText(md: string): DerivedMarkdownText {
     excerptText: excerptMarkdown === md ? plainText : cleanMarkdownToText(excerptMarkdown)
   };
 }
+
+const WORD_TOKEN_REGEX =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[A-Za-z0-9]+/gu;
+
+export const countTextWords = (text: string): number => text.match(WORD_TOKEN_REGEX)?.length ?? 0;
