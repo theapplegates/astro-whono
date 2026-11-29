@@ -11,8 +11,15 @@ import {
 } from './src/lib/fonts/registry';
 // Astro evaluates its configuration before Vite loads the project's .env files.
 const mode = process.env.NODE_ENV ?? 'development';
-const { SITE_URL } = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'SITE_URL');
-if (SITE_URL !== undefined) process.env.SITE_URL ??= SITE_URL;
+const configEnvKeys = [
+  'SITE_URL',
+  'CLOUDINARY_CLOUD_NAME',
+  'PUBLIC_CLOUDINARY_CLOUD_NAME'
+];
+const configEnv = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), configEnvKeys);
+for (const key of configEnvKeys) {
+  if (configEnv[key] !== undefined) process.env[key] ??= configEnv[key];
+}
 const { site, hasSiteUrl } = await import('./site.config.mjs');
 
 const isProductionBuild = process.env.NODE_ENV === 'production';

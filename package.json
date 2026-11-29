@@ -29,6 +29,7 @@
     "check:markdown-smoke": "node ./scripts/check-markdown-smoke.mjs",
     "check:admin-content-source-boundary": "node ./scripts/check-admin-content-source-boundary.mjs",
     "check:admin-editor-emoji-boundary": "node ./scripts/check-admin-editor-emoji-boundary.mjs",
+    "cloudinary:breakpoints": "NODE_OPTIONS=--max-old-space-size=8192 node --env-file=.env scripts/cloudinary-breakpoints.mjs",
     "check:prod-artifacts": "node ./scripts/check-production-artifacts.mjs",
     "check:preview-admin": "node ./scripts/check-preview-admin-boundary.mjs",
     "smoke:cloud-images": "node ./scripts/smoke-admin-image-cloud.mjs",
@@ -42,8 +43,9 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "@aws-sdk/client-s3": "^3.1106.0",
-    "@lucide/astro": "^1.28.0",
+    "@lucide/astro": "^1.83.0",
     "astro": "^7.4.12",
+    "cloudinary": "^2.11.0",
     "github-slugger": "^2.0.0",
     "uqr": "^0.1.3"
   },

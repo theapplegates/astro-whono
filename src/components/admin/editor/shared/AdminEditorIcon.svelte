@@ -54,7 +54,7 @@ import Smile from '@lucide/svelte/icons/smile';
 import Strikethrough from '@lucide/svelte/icons/strikethrough';
 import Tag from '@lucide/svelte/icons/tag';
 import Table2 from '@lucide/svelte/icons/table-2';
-import Trash2 from '@lucide/svelte/icons/trash-2';
+import Trash2 from '@lucide/svelte/icons/trash';
 import TreePalm from '@lucide/svelte/icons/tree-palm';
 import TreePine from '@lucide/svelte/icons/tree-pine';
 import TriangleAlert from '@lucide/svelte/icons/triangle-alert';

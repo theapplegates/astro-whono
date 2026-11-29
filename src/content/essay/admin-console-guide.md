@@ -8,6 +8,20 @@ tags: [ "Admin Console", "Guide" ]
 draft: false
 ---
 
+
+<cloudinary-picture
+  src="assets/images/vaclav-pechar-d93fZPCQPCo-unsplash"
+  alt="Olden days. Fun"
+  width="4000"
+  height="6000"
+  devices="1200|40|original,992|60|16:9,768|70|4:3,0|100|1:1"
+  breakpoints="50, 237, 363, 440, 515, 573, 627, 695, 746, 797, 830, 847, 929, 988, 997, 1000"
+  picture-class="responsive-picture"
+/>
+
+
+
+
 After you fork, clone, or self-host the theme, open `/admin/` to manage your site and its content locally.
 
 Saving in the console writes to the configuration and content files in your repository. Use Git to review a diff or restore an earlier version.

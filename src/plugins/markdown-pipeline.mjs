@@ -11,11 +11,8 @@ import {
 } from './rehype-markdown-math-boundary.mjs';
 import { rehypeAboutDirectives, remarkAboutDirectives } from './about-directives.mjs';
 import remarkCallout from './remark-callout.mjs';
-import remarkContentDirectives from './remark-content-directives.mjs';
-import remarkMark from './remark-mark.mjs';
-import { rehypeBasePath } from './rehype-base-path.mjs';
-import { rehypeRawHtmlLocalImages } from './rehype-raw-html-local-images.mjs';
 import { sanitizeSchema } from './sanitize-schema.mjs';
+import { rehypeCloudinaryPicture } from './rehype-cloudinary-picture.mjs';
 import shikiToolbar from './shiki-toolbar.mjs';
 
 export const markdownMathOptions = Object.freeze({
@@ -87,16 +84,6 @@ export const markdownFeatureContract = Object.freeze([
     }
   },
   {
-    id: 'content-directives',
-    syntax: 'remark-directive',
-    projectPlugins: ['remark-directive', 'remark-content-directives']
-  },
-  {
-    id: 'highlight',
-    syntax: '==text==',
-    projectPlugins: ['remark-mark']
-  },
-  {
     id: 'raw-html-sanitize',
     syntax: 'raw-html',
     sanitizeSource: 'src/plugins/sanitize-schema.mjs',
@@ -113,7 +100,7 @@ export const publicMarkdownRemarkSegments = Object.freeze([
   },
   {
     id: 'project-remark',
-    plugins: ['remark-math', 'remark-directive', 'remark-about-directives', 'remark-callout', 'remark-content-directives', 'remark-mark']
+    plugins: ['remark-math', 'remark-directive', 'remark-about-directives', 'remark-callout']
   }
 ]);
 
@@ -129,7 +116,7 @@ export const previewMarkdownRemarkSegments = Object.freeze([
   },
   {
     id: 'project-remark',
-    plugins: ['remark-math', 'remark-directive', 'remark-about-directives', 'remark-callout', 'remark-content-directives', 'remark-mark']
+    plugins: ['remark-math', 'remark-directive', 'remark-about-directives', 'remark-callout']
   }
 ]);
 
@@ -156,20 +143,6 @@ export const publicMarkdownRehypeSegments = Object.freeze([
       'rehype-sanitize',
       'rehype-katex'
     ]
-  },
-  {
-    id: 'raw-html-local-images',
-    publicOnly: true,
-    plugins: ['rehypeRawHtmlLocalImages'],
-    after: 'project-rehype',
-    before: 'astro-images'
-  },
-  {
-    id: 'body-base-path',
-    publicOnly: true,
-    plugins: ['rehypeBasePath'],
-    after: 'raw-html-local-images',
-    before: 'astro-images'
   },
   {
     id: 'astro-images',
@@ -290,9 +263,7 @@ export const createProjectMarkdownRemarkPlugins = ({ aboutEnabled } = {}) => [
   [remarkMath, markdownMathOptions],
   remarkDirective,
   withOptions(remarkAboutDirectives, aboutEnabled === undefined ? undefined : { enabled: aboutEnabled }),
-  remarkCallout,
-  remarkContentDirectives,
-  remarkMark
+  remarkCallout
 ];
 
 /** @param {ProjectMarkdownRehypeOptions} [options] */
@@ -304,20 +275,17 @@ export const createProjectMarkdownRehypePlugins = ({ aboutBase = '/', aboutEnabl
     base: aboutBase,
     ...(aboutEnabled === undefined ? {} : { enabled: aboutEnabled })
   }],
+  // Render <cloudinary-picture> (from .md posts) into a <picture> before
+  // rehype-sanitize sees it; the emitted tags are already in the schema.
+  rehypeCloudinaryPicture,
   [rehypeSanitize, sanitizeSchema],
   rehypeKatex
 ];
 
-// 顶层 markdown.remarkPlugins/rehypePlugins 自 Astro 6.4 起弃用(Astro 7 默认处理器
-// 切换为 Sätteri),插件改为传给显式 unified() 处理器;gfm/smartypants 不传,保持内建默认。
 export const createPublicMarkdownConfig = ({ base = '/' } = {}) => ({
   processor: unified({
     remarkPlugins: createProjectMarkdownRemarkPlugins(),
-    rehypePlugins: [
-      ...createProjectMarkdownRehypePlugins({ aboutBase: base }),
-      rehypeRawHtmlLocalImages,
-      [rehypeBasePath, { base }]
-    ]
+    rehypePlugins: createProjectMarkdownRehypePlugins({ aboutBase: base })
   }),
   shikiConfig: createMarkdownShikiConfig()
 });
