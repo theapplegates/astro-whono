@@ -8,6 +8,16 @@ tags: [ "Admin Console", "Guide" ]
 draft: false
 ---
 
+<cloudinary-picture
+  src="assets/images/portraits-of-modern-dairy-bT1brkJbOgQ-unsplash"
+  alt="A pretty cowgirl"
+  width="5464"
+  height="8192"
+  devices="1200|40|original,992|60|16:9,768|70|4:3,0|100|1:1"
+  breakpoints="50, 260, 393, 511, 667, 682, 722, 914, 984, 987, 1000"
+  picture-class="responsive-picture"
+/>
+
 
 <cloudinary-picture
   src="assets/images/vaclav-pechar-d93fZPCQPCo-unsplash"

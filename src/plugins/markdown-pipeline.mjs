@@ -1,4 +1,3 @@
-import { unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -283,9 +282,7 @@ export const createProjectMarkdownRehypePlugins = ({ aboutBase = '/', aboutEnabl
 ];
 
 export const createPublicMarkdownConfig = ({ base = '/' } = {}) => ({
-  processor: unified({
-    remarkPlugins: createProjectMarkdownRemarkPlugins(),
-    rehypePlugins: createProjectMarkdownRehypePlugins({ aboutBase: base })
-  }),
+  remarkPlugins: createProjectMarkdownRemarkPlugins(),
+  rehypePlugins: createProjectMarkdownRehypePlugins({ aboutBase: base }),
   shikiConfig: createMarkdownShikiConfig()
 });
